@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyer - Barbería Juanchi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0a0a0a;
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+            position: relative;
+        }
+        #bg-canvas {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0; pointer-events: none;
+        }
+        .pole-left, .pole-right {
+            position: fixed; top: 50%; z-index: 0;
+            width: 40px; height: 360px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            opacity: 0.6;
+            animation: glowPole 2s ease-in-out infinite;
+        }
+        .pole-left { left: 50px; }
+        .pole-right { right: 50px; }
+        .pole-inner {
+            width: 100%; height: 100%;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            background: repeating-linear-gradient(
+                45deg,
+                #ff1a1a 0px, #ff1a1a 12px,
+                #fff 12px, #fff 22px,
+                #3366ff 22px, #3366ff 32px,
+                #fff 32px, #fff 42px
+            );
+            background-size: 60px 60px;
+            animation: spinPole 2.5s linear infinite;
+            box-shadow: 
+                inset 0 0 15px rgba(255,255,255,0.25),
+                inset 0 0 40px rgba(255,255,255,0.08),
+                0 0 20px rgba(255,26,26,0.12),
+                0 0 40px rgba(51,102,255,0.06);
+        }
+        @keyframes glowPole {
+            0%, 100% { opacity: 0.6; filter: brightness(1) saturate(1); }
+            50% { opacity: 0.75; filter: brightness(1.25) saturate(1.15); }
+        }
+        .pole-left .pole-inner { animation-direction: normal; }
+        .pole-right .pole-inner { animation-direction: reverse; }
+        @keyframes spinPole {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+        .pole-cap {
+            position: absolute; left: -6px; width: calc(100% + 12px); height: 14px;
+            background: linear-gradient(180deg, #bbb, #777, #555);
+            border-radius: 4px; z-index: 2;
+            box-shadow: 0 0 8px rgba(255,255,255,0.04);
+        }
+        .pole-cap.top { top: -3px; }
+        .pole-cap.bot { bottom: -3px; }
+        .pole-knob {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            width: 24px; height: 10px;
+            background: radial-gradient(ellipse at 50% 40%, #ccc, #888, #555);
+            border-radius: 50%; z-index: 2;
+        }
+        .pole-knob.top { top: -12px; }
+        .pole-knob.bot { bottom: -12px; }
+        .flyer {
+            width: 800px;
+            height: 1100px;
+            background: linear-gradient(145deg, #0f0f0f 0%, #1a1410 50%, #0f0f0f 100%);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+            border: 1px solid rgba(230, 180, 80, 0.15);
+        }
+
+        /* Glassmorphism gradient overlay */
+        .flyer::before {
+            content: '';
+            position: absolute;
+            top: -30%; left: -20%;
+            width: 70%; height: 70%;
+            background: radial-gradient(circle, rgba(230, 180, 80, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .flyer::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; right: -20%;
+            width: 70%; height: 70%;
+            background: radial-gradient(circle, rgba(230, 180, 80, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Geometric decorative lines */
+        .geo-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(230, 180, 80, 0.15), transparent);
+            left: 10%; right: 10%;
+        }
+        .geo-line:nth-child(1) { top: 60px; }
+        .geo-line:nth-child(2) { bottom: 60px; }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 70px;
+            text-align: center;
+        }
+
+        .brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 0.85;
+            margin-bottom: 0;
+        }
+
+        .brand .accent {
+            background: linear-gradient(135deg, #e6b450, #d4942a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub {
+            font-size: 0.9rem;
+            color: #666;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        .sub strong {
+            background: linear-gradient(135deg, #e6b450, #d4942a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .divider {
+            width: 180px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(230, 180, 80, 0.4), transparent);
+            margin: 18px auto;
+        }
+
+        .slogan {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #e6b450, #d4942a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 5px 0 20px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin: 15px 0;
+        }
+        .service {
+            padding: 14px 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .service:hover { border-color: rgba(230, 180, 80, 0.15); background: rgba(230, 180, 80, 0.02); }
+        .service .name { font-size: 0.85rem; color: #ccc; text-transform: uppercase; letter-spacing: 2px; }
+        .service .price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #e6b450, #d4942a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info {
+            margin-top: 20px;
+            color: #777;
+            font-size: 0.8rem;
+            line-height: 2.2;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .info strong { color: #e6b450; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+            padding: 10px 28px;
+            border: 1px solid rgba(230, 180, 80, 0.2);
+            border-radius: 50px;
+            background: rgba(230, 180, 80, 0.03);
+            font-size: 0.8rem;
+            color: #e6b450;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .cta {
+            margin-top: 25px;
+            padding: 18px 70px;
+            background: linear-gradient(135deg, #e6b450, #d4942a);
+            color: #0f0f0f;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            border: none;
+            font-weight: 900;
+            box-shadow: 0 0 40px rgba(230, 180, 80, 0.15);
+            transition: all 0.3s;
+        }
+            .cta:hover { transform: scale(1.02); box-shadow: 0 0 60px rgba(230, 180, 80, 0.25); }
+
+            .dom-badge {
+                display: inline-flex; align-items: center; gap: 8px;
+                padding: 8px 22px;
+                border: 1px solid rgba(230, 180, 80, 0.2);
+                border-radius: 4px;
+                background: rgba(230, 180, 80, 0.04);
+                font-size: 0.7rem;
+                color: #e6b450;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                margin: 5px 0;
+            }
+
+            .qrsection {
+                display: flex; align-items: center; gap: 25px;
+                margin-top: 18px;
+                padding: 18px 25px;
+                background: rgba(255,255,255,0.01);
+                border: 1px solid rgba(255,255,255,0.03);
+                border-radius: 4px;
+            }
+            .qr-placeholder {
+                width: 80px; height: 80px;
+                background: rgba(230, 180, 80, 0.05);
+                border: 1px solid rgba(230, 180, 80, 0.12);
+                display: flex; align-items: center; justify-content: center;
+                font-size: 0.7rem; color: #e6b450;
+                flex-shrink: 0;
+            }
+            .qr-text { text-align: left; }
+            .qr-text p { color: #888; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; line-height: 1.5; }
+            .qr-text strong { color: #e6b450; }
+
+            .cta-bottom {
+                display: flex; align-items: center; gap: 12px;
+                margin-top: 20px;
+            }
+            .cta-bottom .cta { margin-top: 0; }
+            .promo-tag {
+                font-size: 0.6rem; color: #666;
+                letter-spacing: 2px; text-transform: uppercase;
+                border-left: 1px solid rgba(230, 180, 80, 0.15);
+                padding-left: 12px;
+            }
+
+            @media (max-width: 850px) {
+            .flyer { width: 100%; height: auto; min-height: 1100px; }
+            .brand { font-size: 4.5rem; }
+            .services { grid-template-columns: 1fr; }
+            .content { padding: 60px 30px; }
+            .qrsection { flex-direction: column; text-align: center; }
+            .qr-text { text-align: center; }
+            .cta-bottom { flex-direction: column; }
+            .promo-tag { border-left: none; border-top: 1px solid rgba(230, 180, 80, 0.15); padding-left: 0; padding-top: 8px; }
+            .pole-left, .pole-right { width: 24px; height: 200px; opacity: 0.15; }
+            .pole-left { left: 8px; }
+            .pole-right { right: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pole-left"><div class="pole-cap top"></div><div class="pole-knob top"></div><div class="pole-inner"></div><div class="pole-cap bot"></div><div class="pole-knob bot"></div></div>
+    <div class="pole-right"><div class="pole-cap top"></div><div class="pole-knob top"></div><div class="pole-inner"></div><div class="pole-cap bot"></div><div class="pole-knob bot"></div></div>
+    <div class="flyer">
+        <div class="geo-line"></div>
+        <div class="geo-line"></div>
+        <div class="content">
+            <div class="sub">Barbero <strong>profesional</strong> · a domicilio</div>
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100px;height:100px;margin:5px 0;">
+                <circle cx="100" cy="100" r="96" stroke="url(#gfl)" stroke-width="2" fill="none"/>
+                <circle cx="100" cy="100" r="90" stroke="url(#gfl)" stroke-width="0.5" fill="none" opacity="0.4"/>
+                <path d="M15 70 Q30 55 40 70 Q30 85 15 70Z" fill="url(#gfl)" opacity="0.3"/>
+                <path d="M185 70 Q170 55 160 70 Q170 85 185 70Z" fill="url(#gfl)" opacity="0.3"/>
+                <path d="M15 130 Q30 115 40 130 Q30 145 15 130Z" fill="url(#gfl)" opacity="0.3"/>
+                <path d="M185 130 Q170 115 160 130 Q170 145 185 130Z" fill="url(#gfl)" opacity="0.3"/>
+                <path d="M40 40 Q55 25 60 40 Q55 55 40 40Z" fill="url(#gfl)" opacity="0.2"/>
+                <path d="M160 40 Q145 25 140 40 Q145 55 160 40Z" fill="url(#gfl)" opacity="0.2"/>
+                <path d="M40 160 Q55 145 60 160 Q55 175 40 160Z" fill="url(#gfl)" opacity="0.2"/>
+                <path d="M160 160 Q145 145 140 160 Q145 175 160 160Z" fill="url(#gfl)" opacity="0.2"/>
+                <circle cx="100" cy="100" r="80" fill="#0f0f0f"/>
+                <circle cx="100" cy="100" r="80" stroke="url(#gfl)" stroke-width="0.5" opacity="0.3"/>
+                <rect x="90" y="10" width="20" height="38" rx="3" fill="#cc2222"/>
+                <rect x="90" y="10" width="20" height="38" rx="3" fill="url(#polef)" opacity="0.6"/>
+                <rect x="92" y="10" width="4" height="38" fill="#fff" opacity="0.3"/>
+                <rect x="104" y="10" width="4" height="38" fill="#2244cc" opacity="0.3"/>
+                <ellipse cx="100" cy="10" rx="12" ry="4" fill="#aaa"/>
+                <ellipse cx="100" cy="48" rx="12" ry="4" fill="#666"/>
+                <rect x="88" y="7" width="24" height="5" rx="2" fill="#888"/>
+                <rect x="88" y="46" width="24" height="5" rx="2" fill="#888"/>
+                <path d="M30 55 L62 75 L57 85 L25 65Z" fill="#ccc" stroke="#999" stroke-width="0.5"/>
+                <path d="M30 55 L25 45 L52 60Z" fill="#ddd" stroke="#999" stroke-width="0.5"/>
+                <path d="M57 85 L52 95 L62 90Z" fill="#bbb"/>
+                <path d="M170 55 L138 75 L143 85 L175 65Z" fill="#ccc" stroke="#999" stroke-width="0.5"/>
+                <path d="M170 55 L175 45 L148 60Z" fill="#ddd" stroke="#999" stroke-width="0.5"/>
+                <path d="M143 85 L148 95 L138 90Z" fill="#bbb"/>
+                <path d="M55 155 L100 128 L145 155 L100 178Z" fill="#ccc" stroke="#999" stroke-width="0.5"/>
+                <path d="M55 155 L48 145 L70 150Z" fill="#ddd" stroke="#999" stroke-width="0.5"/>
+                <path d="M145 155 L152 145 L130 150Z" fill="#ddd" stroke="#999" stroke-width="0.5"/>
+                <circle cx="100" cy="126" r="5" fill="#999"/>
+                <text x="100" y="116" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#fff" letter-spacing="5">CHINO</text>
+                <text x="100" y="140" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="10" fill="#e6b450" letter-spacing="6">BARBER</text>
+                <circle cx="68" cy="142" r="2" fill="#e6b450" opacity="0.5"/>
+                <circle cx="132" cy="142" r="2" fill="#e6b450" opacity="0.5"/>
+                <defs>
+                    <linearGradient id="gfl" x1="0" y1="0" x2="200" y2="200">
+                        <stop offset="0%" stop-color="#e6b450"/>
+                        <stop offset="100%" stop-color="#d4942a"/>
+                    </linearGradient>
+                    <linearGradient id="polef" x1="90" y1="10" x2="110" y2="48" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fff"/>
+                        <stop offset="25%" stop-color="#cc2222"/>
+                        <stop offset="50%" stop-color="#fff"/>
+                        <stop offset="75%" stop-color="#2244cc"/>
+                        <stop offset="100%" stop-color="#fff"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="brand">CHINO <span class="accent">BARBER</span></div>
+            <div class="divider"></div>
+            <div class="slogan">💈 Cortes a domicilio · Experiencia completa</div>
+            <div class="services">
+                <div class="service"><span class="name">Corte Clásico</span><span class="price">$15000</span></div>
+                <div class="service"><span class="name">Corte Moderno</span><span class="price">$15000</span></div>
+                <div class="service"><span class="name">Corte Jubilados</span><span class="price">$12000</span></div>
+                <div class="service"><span class="name">Corte + Barba</span><span class="price">$17000</span></div>
+            </div>
+            <p style="color:#777; font-size:0.6rem; margin-top:8px; letter-spacing:2px; text-transform:uppercase;">Todos incluyen peinado, diseños y perfilado de cejas</p>
+            <div class="divider" style="margin:12px auto;"></div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:4px; background:linear-gradient(135deg,#e6b450,#d4942a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin:2px 0 8px;">✦ MEMBRESÍAS VIP ✦</div>
+            <div class="services" style="grid-template-columns:repeat(3,1fr); gap:6px; max-width:580px;">
+                <div class="service" style="flex-direction:column; gap:4px; padding:12px 10px; border-color:rgba(230,180,80,0.08);">
+                    <span style="font-size:1.2rem;">🥉</span>
+                    <span class="name" style="font-size:0.65rem;">BRONCE</span>
+                    <span class="price" style="font-size:1rem;">$12000</span>
+                    <span style="color:#555;font-size:0.45rem;letter-spacing:1px;text-transform:uppercase;">1 corte/mes</span>
+                </div>
+                <div class="service" style="flex-direction:column; gap:4px; padding:12px 10px; border-color:rgba(230,180,80,0.2); background:rgba(230,180,80,0.02);">
+                    <span style="font-size:1.2rem;">🥈</span>
+                    <span class="name" style="font-size:0.65rem;">PLATA ★</span>
+                    <span class="price" style="font-size:1rem;">$20000</span>
+                    <span style="color:#555;font-size:0.45rem;letter-spacing:1px;text-transform:uppercase;">2 cortes/mes</span>
+                </div>
+                <div class="service" style="flex-direction:column; gap:4px; padding:12px 10px; border-color:rgba(230,180,80,0.08);">
+                    <span style="font-size:1.2rem;">🥇</span>
+                    <span class="name" style="font-size:0.65rem;">ORO</span>
+                    <span class="price" style="font-size:1rem;">$35000</span>
+                    <span style="color:#555;font-size:0.45rem;letter-spacing:1px;text-transform:uppercase;">Ilimitado</span>
+                </div>
+            </div>
+            <div style="margin:10px 0 0; padding:12px 20px; border:1px solid rgba(230,180,80,0.1); background:linear-gradient(135deg,rgba(230,180,80,0.06),rgba(212,148,42,0.02)); border-radius:4px; max-width:500px;">
+                <span style="display:inline-block; padding:2px 12px; background:linear-gradient(135deg,#e6b450,#d4942a); color:#0a0a0a; font-size:0.45rem; letter-spacing:3px; font-weight:800; margin-bottom:4px;">⚡ PROMO</span>
+                <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:3px; color:#fff;">Corte <span style="background:linear-gradient(135deg,#e6b450,#d4942a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">$13000</span></div>
+                <div style="color:#888; font-size:0.5rem; letter-spacing:2px; text-transform:uppercase;"><strong style="color:#e6b450;">Jueves a Sábado</strong> · No te lo pierdas</div>
+            </div>
+            <div class="dom-badge">🚚 Cortes a domicilio · Sin cargo</div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:3px; margin:5px 0 3px; background:linear-gradient(135deg,#e6b450,#d4942a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">✦ PRODUCTOS CAPILARES ✦</div>
+            <div class="services" style="grid-template-columns:repeat(4,1fr); gap:6px; max-width:580px;">
+                <div class="service" style="flex-direction:column; gap:2px; padding:10px 8px;">
+                    <span style="font-size:0.8rem;color:#444;">📸</span>
+                    <span class="name" style="font-size:0.5rem;">Shampoo</span>
+                    <span style="color:#555;font-size:0.45rem;">$____</span>
+                </div>
+                <div class="service" style="flex-direction:column; gap:2px; padding:10px 8px;">
+                    <span style="font-size:0.8rem;color:#444;">📸</span>
+                    <span class="name" style="font-size:0.5rem;">Acondicionador</span>
+                    <span style="color:#555;font-size:0.45rem;">$____</span>
+                </div>
+                <div class="service" style="flex-direction:column; gap:2px; padding:10px 8px;">
+                    <span style="font-size:0.8rem;color:#444;">📸</span>
+                    <span class="name" style="font-size:0.5rem;">Pomada</span>
+                    <span style="color:#555;font-size:0.45rem;">$____</span>
+                </div>
+                <div class="service" style="flex-direction:column; gap:2px; padding:10px 8px;">
+                    <span style="font-size:0.8rem;color:#444;">📸</span>
+                    <span class="name" style="font-size:0.5rem;">Aceite Barba</span>
+                    <span style="color:#555;font-size:0.45rem;">$____</span>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <div class="info">
+                🕐 <strong>Lun-Sáb</strong> 9-20hs &nbsp;·&nbsp; 📞 <strong>[WhatsApp]</strong>
+            </div>
+            <div class="badge">📱 Agendá por WhatsApp</div>
+            <div class="qrsection">
+                <div class="qr-placeholder">QR</div>
+                <div class="qr-text">
+                    <p>Escaneá y <strong>reservá</strong> tu turno</p>
+                    <p style="font-size:0.55rem; color:#555;">Corte a domicilio · Sin moverte de casa</p>
+                </div>
+            </div>
+            <div class="cta-bottom">
+                <div class="cta">Reservá Ahora</div>
+                <div class="promo-tag">🍀 1er corte con descuento</div>
+            </div>
+        </div>
+    </div>
+    <canvas id="bg-canvas"></canvas>
+    <script>
+        (function(){
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H;
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = [];
+            const PARTICLE_COUNT = 120;
+            const GOLD = '230,180,80';
+            const DARK_GOLD = '212,148,42';
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * W;
+                    this.y = Math.random() * H;
+                    this.r = Math.random() * 2.5 + 0.5;
+                    this.dx = (Math.random() - 0.5) * 0.3;
+                    this.dy = (Math.random() - 0.5) * 0.3 - 0.1;
+                    this.alpha = Math.random() * 0.4 + 0.1;
+                    this.alphaDir = Math.random() > 0.5 ? 1 : -1;
+                    this.alphaSpeed = Math.random() * 0.003 + 0.001;
+                    this.color = Math.random() > 0.5 ? GOLD : DARK_GOLD;
+                }
+                update() {
+                    this.x += this.dx;
+                    this.y += this.dy;
+                    this.alpha += this.alphaDir * this.alphaSpeed;
+                    if (this.alpha >= 0.5 || this.alpha <= 0.05) this.alphaDir *= -1;
+                    if (this.x < -20 || this.x > W + 20 || this.y < -20 || this.y > H + 20) this.reset();
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+            const orbs = [];
+            const ORB_COUNT = 5;
+            class Orb {
+                constructor() {
+                    this.x = Math.random() * W;
+                    this.y = Math.random() * H;
+                    this.r = Math.random() * 120 + 60;
+                    this.dx = (Math.random() - 0.5) * 0.15;
+                    this.dy = (Math.random() - 0.5) * 0.15;
+                    this.alpha = Math.random() * 0.03 + 0.01;
+                }
+                update() {
+                    this.x += this.dx;
+                    this.y += this.dy;
+                    if (this.x < -this.r || this.x > W + this.r) this.dx *= -1;
+                    if (this.y < -this.r || this.y > H + this.r) this.dy *= -1;
+                }
+                draw() {
+                    const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r);
+                    grad.addColorStop(0, `rgba(${GOLD}, ${this.alpha * 2})`);
+                    grad.addColorStop(0.5, `rgba(${GOLD}, ${this.alpha})`);
+                    grad.addColorStop(1, `rgba(${GOLD}, 0)`);
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < ORB_COUNT; i++) orbs.push(new Orb());
+
+            function drawConnections() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 100) {
+                            const alpha = (1 - dist / 100) * 0.08;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(${GOLD}, ${alpha})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            let time = 0;
+            function drawGrid() {
+                time += 0.0003;
+                const step = 70;
+                const off = (time * 20) % step;
+                ctx.strokeStyle = `rgba(${GOLD}, 0.015)`;
+                ctx.lineWidth = 0.5;
+                for (let x = -step + off; x < W + step; x += step) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, H);
+                    ctx.stroke();
+                }
+                for (let y = -step + off; y < H + step; y += step) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(W, y);
+                    ctx.stroke();
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, W, H);
+                drawGrid();
+                orbs.forEach(o => { o.update(); o.draw(); });
+                particles.forEach(p => { p.update(); p.draw(); });
+                drawConnections();
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        })();
+    </script>
+</body>
+</html>

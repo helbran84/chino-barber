@@ -6,6 +6,8 @@
     <title>CHINO BARBER · Cortes a Domicilio</title>
     <meta name="description" content="Barbero profesional a domicilio. Cortes clásicos, modernos, barba y más. Reservá tu turno por WhatsApp.">
     <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="chinobarber.png">
+    <link rel="apple-touch-icon" href="chinobarber.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -159,6 +161,7 @@
         .pole-right { right: 14px; }
         .pole-right .pole-stripes { animation-direction: reverse; }
         @keyframes pole-spin { to { background-position: 40px 40px; } }
+        @media (max-width: 480px) { .pole { opacity: 0.25; width: 24px; height: 240px; } .pole-left { left: 6px; } .pole-right { right: 6px; } .pole-cap { height: 10px; } .pole-cap-inner { border-radius: 2px; } }
         @media (min-width: 768px) { .pole { opacity: 0.35; width: 42px; height: 380px; } .pole-left { left: 28px; } .pole-right { right: 28px; } .pole-cap { height: 16px; } }
         @media (min-width: 1024px) { .pole { opacity: 0.5; width: 48px; height: 420px; } .pole-left { left: 44px; } .pole-right { right: 44px; } .pole-cap { height: 18px; } }
     </style>
@@ -211,7 +214,7 @@
 
         <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
             <div class="mb-6 inline-flex items-center gap-3">
-                <img src="chinobarber.png" alt="Chino Barber" class="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 object-contain">
+                <img src="chinobarber.png" alt="Chino Barber" class="w-20 h-20 sm:w-32 sm:h-32 lg:w-40 lg:h-40 object-contain">
             </div>
 
             <h1 class="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-none mb-4">

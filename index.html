@@ -1,5 +1,578 @@
 <!DOCTYPE html>
-<html lang="es">
-<head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=chino-barber.html"><title>CHINO BARBER</title></head>
-<body><script>location.href="chino-barber.html"</script><a href="chino-barber.html">CHINO BARBER</a></body>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHINO BARBER · Cortes a Domicilio</title>
+    <meta name="description" content="Barbero profesional a domicilio. Cortes clásicos, modernos, barba y más. Reservá tu turno por WhatsApp.">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 400: '#FACC15', 500: '#EAB308', 600: '#CA8A04' },
+                        dark: { 900: '#0a0a0a', 800: '#111111', 700: '#1a1a1a', 600: '#222222' }
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.6) 40%, #0a0a0a 100%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(234,179,8,0.15);
+        }
+
+        .gold-glow { box-shadow: 0 0 30px rgba(234,179,8,0.15); }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            animation: pulse-wa 2s infinite;
+        }
+        @keyframes pulse-wa {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+        }
+
+        .section-divider {
+            background: linear-gradient(90deg, transparent, rgba(234,179,8,0.2), transparent);
+        }
+
+        .img-placeholder {
+            background: linear-gradient(135deg, #1a1a1a, #111111);
+            border: 1px dashed rgba(234,179,8,0.15);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #EAB308; }
+
+        .pole {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 350px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .pole-body {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid rgba(234,179,8,0.3);
+            box-shadow: inset 4px 0 8px rgba(0,0,0,0.4), inset -4px 0 8px rgba(0,0,0,0.4), 0 0 15px rgba(234,179,8,0.1);
+        }
+        .pole-stripes {
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, #cc2222 0px, #cc2222 10px, #fff 10px, #fff 18px, #2244cc 18px, #2244cc 28px, #fff 28px, #fff 36px);
+            background-size: 50px 50px;
+            animation: pole-spin 3s linear infinite;
+        }
+        .pole-cap {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140%;
+            height: 18px;
+            background: linear-gradient(180deg, #D4A843, #EAB308 30%, #FACC15 50%, #EAB308 70%, #B8941E);
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.3);
+            z-index: 2;
+        }
+        .pole-cap-top { top: -10px; }
+        .pole-cap-bottom { bottom: -10px; }
+        .pole-shine {
+            position: absolute;
+            top: 0;
+            left: 20%;
+            width: 15%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .pole-left { left: 12px; }
+        .pole-right { right: 12px; }
+        .pole-right .pole-stripes { animation-direction: reverse; }
+        @keyframes pole-spin { to { background-position: 50px 50px; } }
+        @media (min-width: 768px) { .pole { opacity: 0.4; width: 40px; height: 400px; } .pole-left { left: 24px; } .pole-right { right: 24px; } .pole-cap { height: 22px; } }
+        @media (min-width: 1024px) { .pole { opacity: 0.55; width: 50px; height: 450px; } .pole-left { left: 40px; } .pole-right { right: 40px; } .pole-cap { height: 26px; } }
+    </style>
+</head>
+<body class="bg-dark-900 text-white antialiased">
+
+    <!-- Poleas animadas -->
+    <div class="pole pole-left">
+        <div class="pole-cap pole-cap-top"></div>
+        <div class="pole-body">
+            <div class="pole-stripes"></div>
+            <div class="pole-shine"></div>
+        </div>
+        <div class="pole-cap pole-cap-bottom"></div>
+    </div>
+    <div class="pole pole-right">
+        <div class="pole-cap pole-cap-top"></div>
+        <div class="pole-body">
+            <div class="pole-stripes"></div>
+            <div class="pole-shine"></div>
+        </div>
+        <div class="pole-cap pole-cap-bottom"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- NAV -->
+    <!-- ═══════════════════════════════════════════ -->
+    <nav class="fixed top-0 w-full z-40 bg-dark-900/90 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2">
+                <img src="chinobarber.png" alt="Chino Barber" class="w-9 h-9 object-contain">
+                <span class="font-heading font-bold text-lg tracking-wider text-gold-500">CHINO BARBER</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#cortes" class="text-sm text-gray-400 hover:text-gold-500 transition-colors tracking-wide">Cortes</a>
+                <a href="#trabajos" class="text-sm text-gray-400 hover:text-gold-500 transition-colors tracking-wide">Trabajos</a>
+                <a href="#vip" class="text-sm text-gray-400 hover:text-gold-500 transition-colors tracking-wide">VIP</a>
+                <a href="#contacto" class="text-sm text-gray-400 hover:text-gold-500 transition-colors tracking-wide">Contacto</a>
+            </div>
+            <a href="https://wa.me/5491100000000?text=Hola%2C%20quiero%20reservar%20un%20turno" target="_blank"
+               class="bg-gold-500 hover:bg-gold-600 text-dark-900 font-heading font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 tracking-wider transition-all hover:scale-105">
+                RESERVAR
+            </a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Fondo -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark-900 via-dark-900/80 to-dark-900"></div>
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 1px 1px, #EAB308 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <!-- Logo grande -->
+            <div class="mb-6 inline-flex items-center gap-3">
+                <img src="chinobarber.png" alt="Chino Barber" class="w-16 h-16 sm:w-20 sm:h-20 object-contain">
+            </div>
+
+            <h1 class="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-none mb-4">
+                <span class="text-white">CHINO</span>
+                <span class="text-gold-500 block sm:inline sm:ml-4">BARBER</span>
+            </h1>
+
+            <p class="text-gray-500 text-sm sm:text-base tracking-[0.3em] sm:tracking-[0.5em] uppercase mb-2 font-light">
+                Barbero profesional · A domicilio
+            </p>
+            <p class="text-gray-600 text-xs sm:text-sm tracking-widest uppercase mb-10">
+                Cortes · Barba · Diseños · Experiencia completa
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/5491100000000?text=Hola%2C%20quiero%20reservar%20un%20turno" target="_blank"
+                   class="w-full sm:w-auto bg-gold-500 hover:bg-gold-600 text-dark-900 font-heading font-bold text-sm px-10 py-4 tracking-widest transition-all hover:scale-105 gold-glow">
+                    RESERVÁ TU CORTE
+                </a>
+                <a href="#cortes"
+                   class="w-full sm:w-auto border border-white/10 hover:border-gold-500/40 text-gray-400 hover:text-gold-500 font-heading font-semibold text-sm px-10 py-4 tracking-widest transition-all">
+                    VER PRECIOS
+                </a>
+            </div>
+
+            <div class="mt-12 flex flex-wrap justify-center gap-3">
+                <span class="px-4 py-2 border border-gold-500/20 text-gold-500 text-[0.6rem] sm:text-xs tracking-[0.2em] uppercase">🚚 A domicilio</span>
+                <span class="px-4 py-2 border border-gold-500/20 text-gold-500 text-[0.6rem] sm:text-xs tracking-[0.2em] uppercase">💈 Experiencia completa</span>
+                <span class="px-4 py-2 border border-gold-500/20 text-gold-500 text-[0.6rem] sm:text-xs tracking-[0.2em] uppercase">⭐ 5 estrellas</span>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-5 h-5 text-gold-500/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PROMO BAR -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="relative z-10 border-y border-gold-500/10 bg-gold-500/[0.03]">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-center">
+            <span class="inline-block px-3 py-0.5 bg-gold-500 text-dark-900 text-[0.55rem] font-bold tracking-[0.2em] uppercase shrink-0">⚡ Promo</span>
+            <span class="font-heading font-bold text-sm sm:text-base text-white tracking-wide">Corte <span class="text-gold-500">$13.000</span></span>
+            <span class="text-gray-500 text-xs tracking-widest uppercase"><span class="text-gold-500 font-semibold">Jueves a Sábado</span> · No te lo pierdas</span>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CORTES / SERVICIOS -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="cortes" class="relative z-10 py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="font-heading font-black text-3xl sm:text-5xl tracking-tight text-gold-500 mb-2">CORTES</h2>
+                <p class="text-gray-600 text-xs sm:text-sm tracking-[0.3em] uppercase">A <span class="text-gold-500 font-semibold">domicilio</span> · Precios que <span class="text-gold-500 font-semibold">rinden</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Corte Clásico -->
+                <div class="card-hover bg-dark-800 border border-white/5 p-6 text-center group">
+                    <div class="w-full aspect-[4/3] img-placeholder mb-4 flex items-center justify-center overflow-hidden">
+                        <span class="text-gray-600 text-xs tracking-widest uppercase">📸 Agregar foto</span>
+                    </div>
+                    <span class="text-2xl mb-3 block">✂️</span>
+                    <h3 class="font-heading font-bold text-sm tracking-widest uppercase text-white mb-1">Corte Clásico</h3>
+                    <p class="text-gray-500 text-xs mb-3">Peinado + diseño + perfilado de cejas</p>
+                    <div class="font-heading font-bold text-2xl text-gold-500 mb-4">$15.000</div>
+                    <a href="https://wa.me/5491100000000?text=Hola%2C%20vi%20el%20corte%20Cl%C3%A1sico%20en%20tu%20web%20y%20quiero%20un%20turno"
+                       target="_blank"
+                       class="block w-full bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-dark-900 font-heading font-bold text-xs py-3 tracking-widest transition-all border border-gold-500/20 hover:border-gold-500">
+                        RESERVAR ESTE CORTE
+                    </a>
+                </div>
+
+                <!-- Corte Moderno -->
+                <div class="card-hover bg-dark-800 border border-white/5 p-6 text-center group">
+                    <div class="w-full aspect-[4/3] img-placeholder mb-4 flex items-center justify-center overflow-hidden">
+                        <span class="text-gray-600 text-xs tracking-widest uppercase">📸 Agregar foto</span>
+                    </div>
+                    <span class="text-2xl mb-3 block">⚡</span>
+                    <h3 class="font-heading font-bold text-sm tracking-widest uppercase text-white mb-1">Corte Moderno</h3>
+                    <p class="text-gray-500 text-xs mb-3">Peinado + diseño + perfilado de cejas</p>
+                    <div class="font-heading font-bold text-2xl text-gold-500 mb-4">$15.000</div>
+                    <a href="https://wa.me/5491100000000?text=Hola%2C%20vi%20el%20corte%20Moderno%20en%20tu%20web%20y%20quiero%20un%20turno"
+                       target="_blank"
+                       class="block w-full bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-dark-900 font-heading font-bold text-xs py-3 tracking-widest transition-all border border-gold-500/20 hover:border-gold-500">
+                        RESERVAR ESTE CORTE
+                    </a>
+                </div>
+
+                <!-- Corte Jubilados -->
+                <div class="card-hover bg-dark-800 border border-white/5 p-6 text-center group">
+                    <div class="w-full aspect-[4/3] img-placeholder mb-4 flex items-center justify-center overflow-hidden">
+                        <span class="text-gray-600 text-xs tracking-widest uppercase">📸 Agregar foto</span>
+                    </div>
+                    <span class="text-2xl mb-3 block">🧓</span>
+                    <h3 class="font-heading font-bold text-sm tracking-widest uppercase text-white mb-1">Corte Jubilados</h3>
+                    <p class="text-gray-500 text-xs mb-3">Peinado + diseño + perfilado de cejas</p>
+                    <div class="font-heading font-bold text-2xl text-gold-500 mb-4">$12.000</div>
+                    <a href="https://wa.me/5491100000000?text=Hola%2C%20vi%20el%20corte%20Jubilados%20en%20tu%20web%20y%20quiero%20un%20turno"
+                       target="_blank"
+                       class="block w-full bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-dark-900 font-heading font-bold text-xs py-3 tracking-widest transition-all border border-gold-500/20 hover:border-gold-500">
+                        RESERVAR ESTE CORTE
+                    </a>
+                </div>
+
+                <!-- Corte + Barba -->
+                <div class="card-hover bg-dark-800 border border-gold-500/20 p-6 text-center group relative sm:col-span-2 lg:col-span-1">
+                    <div class="absolute top-3 right-3 px-2 py-0.5 bg-gold-500 text-dark-900 text-[0.5rem] font-bold tracking-widest uppercase">★ Popular</div>
+                    <div class="w-full aspect-[4/3] img-placeholder mb-4 flex items-center justify-center overflow-hidden">
+                        <span class="text-gray-600 text-xs tracking-widest uppercase">📸 Agregar foto</span>
+                    </div>
+                    <span class="text-2xl mb-3 block">🪒</span>
+                    <h3 class="font-heading font-bold text-sm tracking-widest uppercase text-white mb-1">Corte + Barba</h3>
+                    <p class="text-gray-500 text-xs mb-3">Peinado + diseño + perfilado de cejas</p>
+                    <div class="font-heading font-bold text-2xl text-gold-500 mb-4">$17.000</div>
+                    <a href="https://wa.me/5491100000000?text=Hola%2C%20vi%20el%20corte%20Corte%20%2B%20Barba%20en%20tu%20web%20y%20quiero%20un%20turno"
+                       target="_blank"
+                       class="block w-full bg-gold-500 hover:bg-gold-600 text-dark-900 font-heading font-bold text-xs py-3 tracking-widest transition-all gold-glow">
+                        RESERVAR ESTE CORTE
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-600 text-[0.65rem] sm:text-xs mt-8 tracking-widest uppercase">
+                Todos incluyen peinado, diseños y perfilado de cejas según preferencia del cliente
+            </p>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider h-px max-w-4xl mx-auto"></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TRABAJOS REALIZADOS (Galería) -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="trabajos" class="relative z-10 py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="font-heading font-black text-3xl sm:text-5xl tracking-tight text-gold-500 mb-2">TRABAJOS</h2>
+                <p class="text-gray-600 text-xs sm:text-sm tracking-[0.3em] uppercase">Lo que <span class="text-gold-500 font-semibold">hacemos</span></p>
+            </div>
+
+            <!-- Trabajo 1 -->
+            <div class="mb-8 sm:mb-12">
+                <div class="bg-dark-800 border border-white/5 overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="aspect-square md:aspect-auto img-placeholder flex items-center justify-center">
+                            <span class="text-gray-600 text-xs tracking-widest uppercase">📸 Agregar foto del corte</span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col justify-center">
+                            <span class="text-gold-500 text-xs tracking-[0.3em] uppercase font-semibold mb-2">Fade Clásico</span>
+                            <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-2">Corte Fade Degradado</h3>
+                            <p class="text-gray-500 text-sm mb-4 leading-relaxed">Degradado bajo con tope medio, diseño personalizado y acabado impecable.</p>
+                            <div class="font-heading font-bold text-2xl text-gold-500 mb-5">$15.000</div>
+                            <a href="https://wa.me/5491100000000?text=Hola%2C%20vi%20el%20corte%20Fade%20Degradado%20en%20tu%20web%20y%20quiero%20un%20turno"
+                               target="_blank"
+                               class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-dark-900 font-heading font-bold text-xs px-6 py-3.5 tracking-widest transition-all hover:scale-105 w-full sm:w-auto">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                RESERVAR ESTE CORTE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trabajo 2 -->
+            <div class="mb-8 sm:mb-12">
+                <div class="bg-dark-800 border border-white/5 overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="aspect-square md:aspect-auto img-placeholder flex items-center justify-center order-2 md:order-1">
+                            <span class="text-gray-600 text-xs tracking-widest uppercase">📸 Agregar foto del corte</span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col justify-center order-1 md:order-2">
+                            <span class="text-gold-500 text-xs tracking-[0.3em] uppercase font-semibold mb-2">Texturizado</span>
+                            <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-2">Corte Texturizado Moderno</h3>
+                            <p class="text-gray-500 text-sm mb-4 leading-relaxed">Volumen, movimiento y textura con cera profesional. Look natural y desprolijo al estilo.</p>
+                            <div class="font-heading font-bold text-2xl text-gold-500 mb-5">$15.000</div>
+                            <a href="https://wa.me/5491100000000?text=Hola%2C%20vi%20el%20corte%20Texturizado%20Moderno%20en%20tu%20web%20y%20quiero%20un%20turno"
+                               target="_blank"
+                               class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-dark-900 font-heading font-bold text-xs px-6 py-3.5 tracking-widest transition-all hover:scale-105 w-full sm:w-auto">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                RESERVAR ESTE CORTE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trabajo 3 -->
+            <div class="mb-8 sm:mb-12">
+                <div class="bg-dark-800 border border-white/5 overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="aspect-square md:aspect-auto img-placeholder flex items-center justify-center">
+                            <span class="text-gray-600 text-xs tracking-widest uppercase">📸 Agregar foto del corte</span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col justify-center">
+                            <span class="text-gold-500 text-xs tracking-[0.3em] uppercase font-semibold mb-2">Barba + Cejas</span>
+                            <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-2">Corte + Barba Completa</h3>
+                            <p class="text-gray-500 text-sm mb-4 leading-relaxed">Corte clásico con barba perfilada, cejas y diseño personalizado.</p>
+                            <div class="font-heading font-bold text-2xl text-gold-500 mb-5">$17.000</div>
+                            <a href="https://wa.me/5491100000000?text=Hola%2C%20vi%20el%20corte%20Corte%20%2B%20Barba%20Completa%20en%20tu%20web%20y%20quiero%20un%20turno"
+                               target="_blank"
+                               class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-dark-900 font-heading font-bold text-xs px-6 py-3.5 tracking-widest transition-all hover:scale-105 w-full sm:w-auto">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                RESERVAR ESTE CORTE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-600 text-xs tracking-widest uppercase">
+                Agregá más trabajos copiando el bloque y cambiando foto, nombre y precio
+            </p>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider h-px max-w-4xl mx-auto"></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- VIP / MEMBRESÍAS -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="vip" class="relative z-10 py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="font-heading font-black text-3xl sm:text-5xl tracking-tight text-gold-500 mb-2">VIP</h2>
+                <p class="text-gray-600 text-xs sm:text-sm tracking-[0.3em] uppercase">Membresías <span class="text-gold-500 font-semibold">exclusivas</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Bronce -->
+                <div class="card-hover bg-dark-800 border border-white/5 p-8 text-center">
+                    <span class="text-3xl mb-3 block">🥉</span>
+                    <h3 class="font-heading font-bold text-xl tracking-wider text-white mb-1">BRONCE</h3>
+                    <p class="text-gray-600 text-xs tracking-widest uppercase mb-5">Corte mensual</p>
+                    <ul class="text-left text-gray-400 text-sm space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> 1 corte por mes</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> 15% off en servicios extra</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> Prioridad media en turnos</li>
+                    </ul>
+                    <div class="font-heading font-bold text-3xl text-gold-500">$12.000</div>
+                    <p class="text-gray-600 text-xs tracking-widest uppercase mt-1">/mes</p>
+                </div>
+
+                <!-- Plata (Recomendado) -->
+                <div class="card-hover bg-dark-800 border border-gold-500/30 p-8 text-center relative">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-1 bg-gold-500 text-dark-900 text-[0.55rem] font-bold tracking-[0.2em] uppercase">★ Recomendado</div>
+                    <span class="text-3xl mb-3 block">🥈</span>
+                    <h3 class="font-heading font-bold text-xl tracking-wider text-gold-500 mb-1">PLATA</h3>
+                    <p class="text-gray-600 text-xs tracking-widest uppercase mb-5">Corte quincenal</p>
+                    <ul class="text-left text-gray-400 text-sm space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> 2 cortes por mes</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> 25% off en servicios extra</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> Prioridad alta en turnos</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> Diseño de barba incluido</li>
+                    </ul>
+                    <div class="font-heading font-bold text-3xl text-gold-500">$20.000</div>
+                    <p class="text-gray-600 text-xs tracking-widest uppercase mt-1">/mes</p>
+                </div>
+
+                <!-- Oro -->
+                <div class="card-hover bg-dark-800 border border-white/5 p-8 text-center">
+                    <span class="text-3xl mb-3 block">🥇</span>
+                    <h3 class="font-heading font-bold text-xl tracking-wider text-white mb-1">ORO</h3>
+                    <p class="text-gray-600 text-xs tracking-widest uppercase mb-5">Corte semanal</p>
+                    <ul class="text-left text-gray-400 text-sm space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> Cortes ilimitados</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> 40% off en servicios extra</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> Prioridad máxima · sin espera</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> Barba + cejas + diseño incluido</li>
+                        <li class="flex items-start gap-2"><span class="text-gold-500 mt-0.5">✓</span> Agenda flexible 24/7</li>
+                    </ul>
+                    <div class="font-heading font-bold text-3xl text-gold-500">$35.000</div>
+                    <p class="text-gray-600 text-xs tracking-widest uppercase mt-1">/mes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider h-px max-w-4xl mx-auto"></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- RESEÑAS -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="relative z-10 py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="font-heading font-black text-3xl sm:text-5xl tracking-tight text-gold-500 mb-2">RESEÑAS</h2>
+                <p class="text-gray-600 text-xs sm:text-sm tracking-[0.3em] uppercase">Lo que dicen <span class="text-gold-500 font-semibold">en la calle</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-dark-800 border border-white/5 p-8 text-center">
+                    <div class="text-gold-500 text-lg mb-4 tracking-widest">★★★★★</div>
+                    <p class="text-gray-400 text-sm italic leading-relaxed mb-5">"El mejor fade de la zona. Siempre salgo impecable."</p>
+                    <p class="font-heading font-bold text-gold-500 text-xs tracking-[0.3em] uppercase">— Matías G.</p>
+                </div>
+                <div class="bg-dark-800 border border-white/5 p-8 text-center">
+                    <div class="text-gold-500 text-lg mb-4 tracking-widest">★★★★★</div>
+                    <p class="text-gray-400 text-sm italic leading-relaxed mb-5">"Atención de primera y precios justos. Chino sabe lo que hace."</p>
+                    <p class="font-heading font-bold text-gold-500 text-xs tracking-[0.3em] uppercase">— Lucas R.</p>
+                </div>
+                <div class="bg-dark-800 border border-white/5 p-8 text-center">
+                    <div class="text-gold-500 text-lg mb-4 tracking-widest">★★★★★</div>
+                    <p class="text-gray-400 text-sm italic leading-relaxed mb-5">"Ambiente copado y cortes de otro nivel. Recomendadísimo."</p>
+                    <p class="font-heading font-bold text-gold-500 text-xs tracking-[0.3em] uppercase">— Franco D.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CONTACTO / RESERVA -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="contacto" class="relative z-10 py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="font-heading font-black text-3xl sm:text-5xl tracking-tight text-gold-500 mb-2">RESERVA</h2>
+                <p class="text-gray-600 text-xs sm:text-sm tracking-[0.3em] uppercase">Tu look <span class="text-gold-500 font-semibold">te espera</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
+                <div>
+                    <div class="mb-8">
+                        <h3 class="font-heading font-bold text-sm tracking-[0.2em] uppercase text-gold-500 mb-3">📍 Cobertura</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Cortes a <span class="text-white font-medium">domicilio</span> · Consultá por tu zona</p>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="font-heading font-bold text-sm tracking-[0.2em] uppercase text-gold-500 mb-3">🕐 Horarios</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed"><span class="text-white font-medium">Lun - Sáb:</span> 9:00 - 20:00<br><span class="text-white font-medium">Dom:</span> Cerrado</p>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="font-heading font-bold text-sm tracking-[0.2em] uppercase text-gold-500 mb-3">📞 Contacto</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed"><span class="text-white font-medium">Tel:</span> 5491100000000<br><span class="text-white font-medium">Instagram:</span> @chino.barber</p>
+                    </div>
+                    <a href="https://wa.me/5491100000000?text=Hola%2C%20quiero%20reservar%20un%20turno"
+                       target="_blank"
+                       class="inline-flex items-center gap-3 bg-gold-500 hover:bg-gold-600 text-dark-900 font-heading font-bold text-sm px-8 py-4 tracking-widest transition-all hover:scale-105 gold-glow">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        RESERVÁ TU CORTE
+                    </a>
+                </div>
+
+                <div class="bg-dark-800 border border-white/5 p-6 sm:p-8 flex items-center justify-center min-h-[280px]">
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🗺️</div>
+                        <p class="text-gray-500 text-sm tracking-wide">Cobertura de domicilio</p>
+                        <p class="text-gray-600 text-xs tracking-widest uppercase mt-1">Consultá tu zona</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="relative z-10 border-t border-white/5">
+        <!-- FONA Branding -->
+        <div class="py-6 text-center">
+            <a href="#" class="inline-flex items-center gap-2 text-[#5A5A5A] hover:text-gold-500 transition-colors duration-300 group">
+                <svg class="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+                </svg>
+                <span class="text-[0.65rem] tracking-[0.25em] uppercase font-medium">Powered by FONA | Estilo & Precisión © 2026</span>
+            </a>
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-white/5 py-5 text-center">
+            <p class="text-gray-600 text-[0.6rem] tracking-[0.3em] uppercase">
+                © 2026 <span class="text-gold-500 font-semibold">CHINO BARBER</span> · Cortes a Domicilio · Experiencia Completa
+            </p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5491100000000?text=Hola%2C%20quiero%20reservar%20un%20turno"
+       target="_blank"
+       class="whatsapp-float bg-[#25D366] hover:bg-[#20BD5A] text-white w-14 h-14 flex items-center justify-center transition-all hover:scale-110"
+       aria-label="WhatsApp">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+</body>
 </html>

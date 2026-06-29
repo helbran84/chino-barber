@@ -66,76 +66,122 @@
             position: fixed;
             top: 50%;
             transform: translateY(-50%);
-            width: 32px;
-            height: 350px;
+            width: 36px;
+            height: 320px;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.6;
+            opacity: 0.5;
         }
         .pole-body {
             width: 100%;
             height: 100%;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
             position: relative;
-            border: 2px solid rgba(234,179,8,0.3);
-            box-shadow: inset 4px 0 8px rgba(0,0,0,0.4), inset -4px 0 8px rgba(0,0,0,0.4), 0 0 15px rgba(234,179,8,0.1);
+            background: linear-gradient(90deg, rgba(0,0,0,0.3) 0%, transparent 25%, transparent 75%, rgba(0,0,0,0.3) 100%);
         }
         .pole-stripes {
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(45deg, #cc2222 0px, #cc2222 10px, #fff 10px, #fff 18px, #2244cc 18px, #2244cc 28px, #fff 28px, #fff 36px);
-            background-size: 50px 50px;
-            animation: pole-spin 3s linear infinite;
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                #cc2222 0px,
+                #cc2222 8px,
+                #f0f0f0 8px,
+                #f0f0f0 14px,
+                #1a3a7a 14px,
+                #1a3a7a 22px,
+                #f0f0f0 22px,
+                #f0f0f0 28px
+            );
+            background-size: 40px 40px;
+            animation: pole-spin 4s linear infinite;
+            filter: saturate(0.85);
+        }
+        .pole-glass {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background: linear-gradient(90deg,
+                rgba(255,255,255,0.08) 0%,
+                rgba(255,255,255,0.18) 15%,
+                rgba(255,255,255,0.05) 40%,
+                transparent 50%,
+                rgba(0,0,0,0.05) 60%,
+                rgba(0,0,0,0.15) 85%,
+                rgba(0,0,0,0.25) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
+        }
+        .pole-glow {
+            position: absolute;
+            top: 10%;
+            left: 18%;
+            width: 8%;
+            height: 80%;
+            background: linear-gradient(180deg, transparent, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+            z-index: 3;
+            pointer-events: none;
+            filter: blur(2px);
         }
         .pole-cap {
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            width: 140%;
-            height: 18px;
-            background: linear-gradient(180deg, #D4A843, #EAB308 30%, #FACC15 50%, #EAB308 70%, #B8941E);
-            border-radius: 4px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.3);
-            z-index: 2;
+            width: 130%;
+            height: 14px;
+            z-index: 4;
         }
-        .pole-cap-top { top: -10px; }
-        .pole-cap-bottom { bottom: -10px; }
-        .pole-shine {
-            position: absolute;
-            top: 0;
-            left: 20%;
-            width: 15%;
+        .pole-cap-inner {
+            width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-            z-index: 1;
-            pointer-events: none;
+            border-radius: 3px;
+            background: linear-gradient(180deg,
+                #c9a030 0%,
+                #e2c050 20%,
+                #f5d96a 40%,
+                #ffe88a 50%,
+                #f5d96a 60%,
+                #e2c050 80%,
+                #a88520 100%
+            );
+            box-shadow:
+                0 2px 4px rgba(0,0,0,0.6),
+                0 4px 8px rgba(0,0,0,0.3),
+                inset 0 1px 1px rgba(255,255,255,0.4),
+                inset 0 -1px 1px rgba(0,0,0,0.2);
         }
-        .pole-left { left: 12px; }
-        .pole-right { right: 12px; }
+        .pole-cap-top { top: -8px; }
+        .pole-cap-bottom { bottom: -8px; }
+        .pole-left { left: 14px; }
+        .pole-right { right: 14px; }
         .pole-right .pole-stripes { animation-direction: reverse; }
-        @keyframes pole-spin { to { background-position: 50px 50px; } }
-        @media (min-width: 768px) { .pole { opacity: 0.4; width: 40px; height: 400px; } .pole-left { left: 24px; } .pole-right { right: 24px; } .pole-cap { height: 22px; } }
-        @media (min-width: 1024px) { .pole { opacity: 0.55; width: 50px; height: 450px; } .pole-left { left: 40px; } .pole-right { right: 40px; } .pole-cap { height: 26px; } }
+        @keyframes pole-spin { to { background-position: 40px 40px; } }
+        @media (min-width: 768px) { .pole { opacity: 0.35; width: 42px; height: 380px; } .pole-left { left: 28px; } .pole-right { right: 28px; } .pole-cap { height: 16px; } }
+        @media (min-width: 1024px) { .pole { opacity: 0.5; width: 48px; height: 420px; } .pole-left { left: 44px; } .pole-right { right: 44px; } .pole-cap { height: 18px; } }
     </style>
 </head>
 <body class="bg-dark-900 text-white antialiased">
 
     <div class="pole pole-left">
-        <div class="pole-cap pole-cap-top"></div>
+        <div class="pole-cap pole-cap-top"><div class="pole-cap-inner"></div></div>
         <div class="pole-body">
             <div class="pole-stripes"></div>
-            <div class="pole-shine"></div>
+            <div class="pole-glass"></div>
+            <div class="pole-glow"></div>
         </div>
-        <div class="pole-cap pole-cap-bottom"></div>
+        <div class="pole-cap pole-cap-bottom"><div class="pole-cap-inner"></div></div>
     </div>
     <div class="pole pole-right">
-        <div class="pole-cap pole-cap-top"></div>
+        <div class="pole-cap pole-cap-top"><div class="pole-cap-inner"></div></div>
         <div class="pole-body">
             <div class="pole-stripes"></div>
-            <div class="pole-shine"></div>
+            <div class="pole-glass"></div>
+            <div class="pole-glow"></div>
         </div>
-        <div class="pole-cap pole-cap-bottom"></div>
+        <div class="pole-cap pole-cap-bottom"><div class="pole-cap-inner"></div></div>
     </div>
 
     <nav class="fixed top-0 w-full z-40 bg-dark-900/90 backdrop-blur-md border-b border-white/5">
